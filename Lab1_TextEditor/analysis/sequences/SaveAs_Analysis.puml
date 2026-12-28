@@ -1,0 +1,20 @@
+@startuml
+
+hidefootbox
+
+actor User
+
+participant TextEditor
+
+User -> TextEditor : saveAs()
+
+TextEditor --> User : showSaveDialog()
+
+User -> TextEditor : selectFile(fileName)
+
+TextEditor -> TextEditor : saveFileAs(fileName)
+
+TextEditor --> User : showSaveConfirmation()
+
+@enduml
+EOF

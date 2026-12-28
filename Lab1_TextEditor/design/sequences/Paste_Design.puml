@@ -1,0 +1,19 @@
+@startuml
+
+hidefootbox
+
+actor User
+
+participant View
+participant Controller
+participant Model
+
+User -> View : paste()
+View -> Controller : paste()
+Controller -> View : getClipboardText()
+View --> Controller : clipboardText
+Controller -> Model : insertText(clipboardText)
+Model --> Controller : updatedText
+Controller -> View : displayText(updatedText)
+
+@enduml

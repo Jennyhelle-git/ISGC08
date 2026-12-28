@@ -1,0 +1,20 @@
+
+@startuml
+
+hidefootbox
+
+actor User
+participant View
+participant Controller
+participant Model
+
+User -> View : saveAs()
+View -> Controller : saveAs()
+Controller -> View : showSaveDialog()
+User -> View : selectFile(fileName)
+View -> Controller : saveAs(fileName)
+Controller -> Model : saveFileAs(fileName)
+Model --> Controller : saveComplete
+Controller -> View : showSaveConfirmation()
+
+@enduml

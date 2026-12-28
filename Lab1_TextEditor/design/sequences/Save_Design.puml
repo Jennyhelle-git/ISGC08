@@ -1,0 +1,24 @@
+
+@startuml
+
+hidefootbox
+
+actor User
+participant View
+participant Controller
+participant Model
+
+User -> View : saveDocument()
+View -> Controller : saveDocument()
+Controller -> Model : hasFilePath()
+Model --> Controller : filePathExists
+
+alt File path exists
+    Controller -> Model : saveFile()
+    Controller -> View : showSaveConfirmation()
+
+else No file path exists
+    ref over View, Controller, Model : Save As
+end
+
+@enduml

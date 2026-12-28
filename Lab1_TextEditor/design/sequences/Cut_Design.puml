@@ -1,0 +1,16 @@
+@startuml
+
+hidefootbox
+
+actor User
+participant View
+participant Controller
+participant Model
+
+User -> View : cut()
+View -> Controller : cut()
+Controller -> Model : cutText()
+Model --> Controller : updatedText
+Controller -> View : displayText(updatedText)
+
+@enduml

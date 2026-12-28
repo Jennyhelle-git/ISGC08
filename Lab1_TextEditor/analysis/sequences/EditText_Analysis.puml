@@ -1,0 +1,13 @@
+@startuml
+
+hidefootbox
+
+actor User
+
+participant TextEditor
+
+User -> TextEditor : editText(text)
+
+TextEditor --> User : displayText(text)
+
+@enduml

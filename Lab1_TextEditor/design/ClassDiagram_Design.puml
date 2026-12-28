@@ -1,0 +1,64 @@
+
+@startuml
+
+class View {
+    -controller: Controller
+    +createNewDocument(): void
+    +createEditMenu(): void
+    +editText(text: String): void
+    +openFile(): void
+    +selectFile(fileName: String): void
+    +selectSaveOption(): void
+    +showSavePrompt(): void
+    +showOpenDialog(): void
+    +showSaveDialog(): void
+    +showSaveConfirmation(): void
+    +getClipboardText(): String
+    +copyToClipboard(text: String): void
+    +displayText(text: String): void
+    +cut(): void
+    +copy(): void
+    +paste(): void
+    +saveDocument(): void
+    +saveAs(): void
+    +exit(): void
+    +closeApplication(): void
+}
+
+class Controller {
+    -view: View
+    -model: Model
+    +createNewDocument(): void
+    +editText(text: String): void
+    +openFile(): void
+    +openFile(fileName: String): void
+    +saveDocument(): void
+    +saveAs(): void
+    +saveAs(fileName: String): void
+    +cut(): void
+    +copy(): void
+    +paste(): void
+    +exit(): void
+}
+
+class Model {
+    -content: String
+    -fileName: String
+    -isSaved: boolean
+    +newDocument(): void
+    +setContent(text: String): void
+    +openFile(fileName: String): String
+    +saveFile(): void
+    +saveFileAs(fileName: String): void
+    +hasUnsavedChanges(): boolean
+    +hasFilePath(): boolean
+    +discardChanges(): void
+    +cutText(): String
+    +copyText(): String
+    +insertText(text: String): String
+}
+
+View --> Controller
+Controller --> Model
+
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+
+hidefootbox
+
+actor User
+
+participant TextEditor
+
+User -> TextEditor : selectText()
+User -> TextEditor : cut()
+
+TextEditor --> User : displayUpdatedText()
+
+@enduml

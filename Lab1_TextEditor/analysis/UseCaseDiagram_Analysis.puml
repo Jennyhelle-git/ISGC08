@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+
+actor User
+
+rectangle TextEditor {
+	usecase "Create New Document" as UC1
+	usecase "Edit Text" as UC2
+	usecase "Open File" as UC3
+	usecase "Save" as UC4
+	usecase "Save As" as UC5
+	usecase "Cut" as UC6
+	usecase "Copy" as UC7
+	usecase "Paste" as UC8
+	usecase "Exit" as UC9
+
+}
+
+User -- UC1
+User -- UC2
+User -- UC3
+User -- UC4
+User -- UC5
+User -- UC6
+User -- UC7
+User -- UC8
+User -- UC9
+
+@enduml

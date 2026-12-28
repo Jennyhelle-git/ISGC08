@@ -1,0 +1,20 @@
+@startuml
+
+hidefootbox
+
+actor User
+
+participant TextEditor
+
+User -> TextEditor : saveDocument()
+
+TextEditor -> TextEditor : hasFilePath()
+
+alt File path exists
+    TextEditor -> TextEditor : saveFile()
+    TextEditor --> User : showSaveConfirmation()
+else No file path exists
+    ref over TextEditor : Save As
+end
+
+@enduml

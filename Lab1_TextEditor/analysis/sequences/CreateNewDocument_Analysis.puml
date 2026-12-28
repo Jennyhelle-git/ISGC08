@@ -1,0 +1,10 @@
+@startuml
+hidefootbox
+
+actor User
+participant TextEditor
+
+User -> TextEditor : createNewDocument()
+TextEditor --> User : displayEmptyDocument()
+
+@enduml

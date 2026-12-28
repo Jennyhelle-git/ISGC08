@@ -1,0 +1,9 @@
+@startuml
+
+class Document {
+    content: String
+    fileName: String
+    isSaved: boolean
+}
+
+@enduml

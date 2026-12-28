@@ -1,0 +1,28 @@
+@startuml
+
+hidefootbox
+
+actor User
+
+participant TextEditor
+
+User -> TextEditor : exit()
+TextEditor -> TextEditor : hasUnsavedChanges()
+
+alt Unsaved changes exist
+    TextEditor --> User : showSavePrompt()
+    alt User selects Save
+        User -> TextEditor : saveChanges()
+        TextEditor -> TextEditor : saveFile()
+        TextEditor --> User : closeApplication()
+    else User selects Don't Save
+        User -> TextEditor : discardChanges()
+        TextEditor --> User : closeApplication()
+    else User selects Cancel
+        User -> TextEditor : cancelExit()
+    end
+else No unsaved changes
+    TextEditor --> User : closeApplication()
+end
+
+@enduml

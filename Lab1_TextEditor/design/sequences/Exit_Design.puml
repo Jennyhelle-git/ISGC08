@@ -1,0 +1,36 @@
+
+@startuml
+
+hidefootbox
+
+actor User
+participant View
+participant Controller
+participant Model
+
+User -> View : exit()
+View -> Controller : exit()
+Controller -> Model : hasUnsavedChanges()
+Model --> Controller : unsavedChanges
+
+alt Unsaved changes exist
+    Controller -> View : showSavePrompt()
+    User -> View : selectSaveOption()
+    View -> Controller : saveOption
+
+    alt Save
+        ref over View, Controller, Model : Save
+        Controller -> View : closeApplication()
+    else Don't Save
+        Controller -> Model : discardChanges()
+        Controller -> View : closeApplication()
+    else Cancel
+        break Exit cancelled
+        end
+    end
+
+else No unsaved changes
+    Controller -> View : closeApplication()
+end
+
+@enduml

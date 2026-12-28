@@ -1,0 +1,17 @@
+
+@startuml
+
+hidefootbox
+
+actor User
+participant View
+participant Controller
+participant Model
+
+User -> View : copy()
+View -> Controller : copy()
+Controller -> Model : copyText()
+Model --> Controller : copiedText
+Controller -> View : copyToClipboard(copiedText)
+
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+
+hidefootbox
+
+actor User
+
+participant View
+participant Controller
+participant Model
+
+User -> View : editText(text)
+View -> Controller : editText(text)
+Controller -> Model : setContent(text)
+Controller -> View : displayText(text)
+
+@enduml

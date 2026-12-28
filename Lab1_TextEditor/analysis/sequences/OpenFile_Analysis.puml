@@ -1,0 +1,31 @@
+@startuml
+
+hidefootbox
+
+actor User
+participant TextEditor
+
+User -> TextEditor : openFile()
+TextEditor -> TextEditor : hasUnsavedChanges()
+
+alt Unsaved changes exist
+    TextEditor --> User : showSavePrompt()
+
+    alt User selects Save
+        User -> TextEditor : saveChanges()
+        TextEditor -> TextEditor : saveFile()
+    else User selects Don't Save
+        User -> TextEditor : discardChanges()
+    else User selects Cancel
+        break Opening cancelled
+            User -> TextEditor : cancelOpen()
+        end
+    end
+end
+
+TextEditor --> User : showOpenDialog()
+User -> TextEditor : selectFile(fileName)
+TextEditor -> TextEditor : readFile(fileName)
+TextEditor --> User : displayFileContent()
+
+@enduml

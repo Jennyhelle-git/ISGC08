@@ -1,0 +1,38 @@
+
+@startuml
+
+hidefootbox
+
+actor User
+participant View
+participant Controller
+participant Model
+
+User -> View : openFile()
+View -> Controller : openFile()
+Controller -> Model : hasUnsavedChanges()
+Model --> Controller : unsavedChanges
+
+alt Unsaved changes exist
+    Controller -> View : showSavePrompt()
+    User -> View : selectSaveOption()
+    View -> Controller : saveOption
+
+    alt Save
+        ref over View, Controller, Model : Save
+    else Don't Save
+        Controller -> Model : discardChanges()
+    else Cancel
+        break Opening cancelled
+        end
+    end
+end
+
+Controller -> View : showOpenDialog()
+User -> View : selectFile(fileName)
+View -> Controller : openFile(fileName)
+Controller -> Model : openFile(fileName)
+Model --> Controller : fileContent
+Controller -> View : displayText(fileContent)
+
+@enduml

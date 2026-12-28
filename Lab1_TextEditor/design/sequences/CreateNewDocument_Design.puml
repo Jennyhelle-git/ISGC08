@@ -1,0 +1,16 @@
+@startuml
+
+hidefootbox
+
+actor User
+
+participant View
+participant Controller
+participant Model
+
+User -> View : createNewDocument()
+View -> Controller : createNewDocument()
+Controller -> Model : newDocument()
+Controller -> View : displayText("")
+
+@enduml
